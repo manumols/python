@@ -1,5 +1,7 @@
 # COMPROBAR EDAD
-def comprobar_edad(edad):
+def comprobar_edad():
+    edad =int(input("Que edad tienes?: "))
+
     if edad >= 18:
         print("Puedes pasar")
     else:
@@ -12,6 +14,8 @@ LOGIN_OK = "correcto"
 ERROR_USER = "usuario incorrecto"
 ERROR_PASSWORD = "password incorrecta"
 ERROR_BOTH = "ambos incorrectos"
+
+
 
 USUARIO_CORRECTO = "admin"
 PASSWORD_CORRECTO = "1234"
@@ -48,6 +52,7 @@ def iniciar_login():
 
         if resultado == LOGIN_OK:
             print("Login Correcto")
+            main_menu(usuario)
             return
         elif resultado == ERROR_PASSWORD:
             intentos -= 1
@@ -64,5 +69,32 @@ def iniciar_login():
 
     if intentos == 0:
         print("Usuario Bloqueado")
+
+
+def main_menu(usuario):
+    eleccion_valida = False
+    #Informacion del menu y opciones
+    print(f"Bienvenido {usuario}\n")
+    
+
+    
+
+    while eleccion_valida == False:
+        print("TITULO DEL MENU")
+        print("1. Comprobación de Edad")
+        print("2. Opción 2")
+        eleccion = input("Elige una opcion: ")
+        if eleccion == "1":
+            print("Has elegido Comprobar tu edad")
+            eleccion_valida = True
+            comprobar_edad()
+        elif eleccion == "2":
+            print("Saliendo del programa")
+            eleccion_valida = True
+        else:
+            print("Opcion no valida\n")
+            eleccion_valida = False
         
+
+
 iniciar_login()
