@@ -1,12 +1,10 @@
 # COMPROBAR EDAD
 def comprobar_edad():
-    edad =int(input("Que edad tienes?: "))
-
+    edad = pedir_numero("\nQue edad tienes?: ", "Por favor introduce una edad válida" )
     if edad >= 18:
-        print("Puedes pasar")
+        print("Puedes pasar\n")
     else:
-        print("No Puedes Pasar")
-
+        print("No Puedes Pasar\n")
 
 # LOGIN + INTENTOS
 
@@ -19,13 +17,17 @@ ERROR_BOTH = "ambos incorrectos"
 
 USUARIO_CORRECTO = "admin"
 PASSWORD_CORRECTO = "1234"
+def pedir_numero(pregunta, mensaje_error):
+    variable = input(pregunta)
+    while not variable.isdigit():
+        print(f"\n{mensaje_error}\n")
+        variable = input(pregunta)
+    variable = int(variable)
+    return variable
 
-
-def pedir_datos():
-    usuario = input("Usuario: ")
-    password = input("Password: ")
-    return usuario, password
-
+def pedir_datos(mensaje):
+    datos = input(mensaje)
+    return datos
 
 def login(usuario, password):
     usuario_ok = usuario.lower() == USUARIO_CORRECTO
@@ -42,12 +44,18 @@ def login(usuario, password):
 
     return ERROR_PASSWORD
 
+def fun_intentos(intentos, mensaje_1):
+    intentos -= 1
+    print(mensaje_1)
+    print(f"Te quedan {intentos} intentos.")
+    return intentos
 
 def iniciar_login():
     intentos = 3
 
     while intentos > 0:
-        usuario, password = pedir_datos()
+        usuario = pedir_datos("Usuario: ")
+        password = pedir_datos("Password: ")
         resultado = login(usuario, password)
 
         if resultado == LOGIN_OK:
@@ -55,46 +63,74 @@ def iniciar_login():
             main_menu(usuario)
             return
         elif resultado == ERROR_PASSWORD:
-            intentos -= 1
-            print("La contraseña introducida es incorrecta")
-            print(f"Te quedan {intentos} intentos.")
+            intentos = fun_intentos(intentos, "La contraseña introducida es incorrecta")
         elif resultado == ERROR_USER:
-            intentos -= 1
-            print("El usuario introducido es incorrecto")
-            print(f"Te quedan {intentos} intentos.")
+            intentos = fun_intentos(intentos, "El usuario introducido es incorrecto")
         elif resultado == ERROR_BOTH:
-            intentos -= 1
-            print("Los datos introducidos son incorrectos")
-            print(f"Te quedan {intentos} intentos.")
-
+            intentos = fun_intentos(intentos, "Los datos son incorrectos")
     if intentos == 0:
         print("Usuario Bloqueado")
 
+def mostrar_menu():
+    print("             VALIDADOR DE ACCESO +18\n")
+    print("1. Comprobación de Edad")
+    print("2. Mostrar Usuario Actual")
+    print("3. Cambiar contraseña")
+    print("4. Salir\n")
+
+def cambiar_password():
+    global PASSWORD_CORRECTO
+    password_actual = pedir_datos( "Cual es tu password actual?: ")
+
+    if password_actual != PASSWORD_CORRECTO:
+        print("\nEl password introducido no coincide con el actual")
+        print("volviendo al menu...\n")
+        return
+    else:
+        print("\nVamos a proceder a cambiar tu password\n")
+        nuevo_password = pedir_datos("Nuevo password: ")
+        if nuevo_password == "":
+            print("\nLa contraseña no puede estar vacía\n Volviendo al menú...\n")
+            return
+    
+        confirm_password = pedir_datos("Confirma tu nuevo password: ")
+
+        if nuevo_password == confirm_password:
+            PASSWORD_CORRECTO = nuevo_password
+            print("El Password se ha cambiado correctamente\n")
+        else:
+            print("Los datos introducidos no coinciden\n Volviendo al menu...\n")
+
+def procesar_eleccion(eleccion, usuario):
+    if eleccion == 1:
+        print("Has elegido Comprobar tu edad")
+        comprobar_edad()
+        print("volviendo al menu...\n")
+        return True
+    elif eleccion == 2:
+        print(f"\nEl usuario actual es {usuario}\n")
+        print("volviendo al menu...\n")
+        return True
+    elif eleccion == 3:
+        print("Has elegido cambiar contraseña")
+        cambiar_password()
+        return True
+    elif eleccion == 4:
+        print("Saliendo del programa")
+        return False
+    else:
+        print("\nOpcion no valida\n")
+        return True
 
 def main_menu(usuario):
-    eleccion_valida = False
+    programa_activo = True
     #Informacion del menu y opciones
     print(f"Bienvenido {usuario}\n")
-    
 
-    
-
-    while eleccion_valida == False:
-        print("TITULO DEL MENU")
-        print("1. Comprobación de Edad")
-        print("2. Opción 2")
-        eleccion = input("Elige una opcion: ")
-        if eleccion == "1":
-            print("Has elegido Comprobar tu edad")
-            eleccion_valida = True
-            comprobar_edad()
-        elif eleccion == "2":
-            print("Saliendo del programa")
-            eleccion_valida = True
-        else:
-            print("Opcion no valida\n")
-            eleccion_valida = False
+    while programa_activo:
+        mostrar_menu()
+        eleccion = pedir_numero("Elige una opcion: ", "Opcion no valida")
+        programa_activo = procesar_eleccion(eleccion, usuario)
         
-
-
+        
 iniciar_login()
