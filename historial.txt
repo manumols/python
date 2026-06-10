@@ -1,0 +1,5 @@
+prueba
+Login correcto
+Login correcto
+Password reseteada
+Usuario salió del programa
