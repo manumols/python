@@ -13,10 +13,21 @@ ERROR_USER = "usuario incorrecto"
 ERROR_PASSWORD = "password incorrecta"
 ERROR_BOTH = "ambos incorrectos"
 
+def leer_password():
+    archivo = open("password.txt", "r")
+    password = archivo.read().strip()
+    archivo.close()
+    return password
 
+def guardar_password(new_password):
+    archivo = open("password.txt", "w")
+    archivo.write(new_password)
+    archivo.close()
 
 USUARIO_CORRECTO = "admin"
-PASSWORD_CORRECTO = "1234"
+PASSWORD_CORRECTO = leer_password()
+
+
 def pedir_numero(pregunta, mensaje_error):
     variable = input(pregunta)
     while not variable.isdigit():
@@ -96,6 +107,7 @@ def cambiar_password():
         confirm_password = pedir_datos("Confirma tu nuevo password: ")
 
         if nuevo_password == confirm_password:
+            guardar_password(nuevo_password)
             PASSWORD_CORRECTO = nuevo_password
             print("El Password se ha cambiado correctamente\n")
         else:
