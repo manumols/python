@@ -1,3 +1,6 @@
+
+from datetime import datetime
+
 # COMPROBAR EDAD
 def comprobar_edad():
     edad = pedir_numero("\nQue edad tienes?: ", "Por favor introduce una edad válida")
@@ -24,9 +27,43 @@ PASSWORD_CONFIRM_ERROR = "confirmacion incorrecta"
 
 
 def guardar_historial(mensaje):
+    fecha = datetime.now().strftime("%Y-%m-%d %H:%M")
     with open(HISTORIAL_FILE, "a") as archivo:
-        archivo.write(mensaje + "\n")
+        archivo.write(fecha + " - " + mensaje + "\n")
 
+
+def ver_historial():
+    try:
+        with open(HISTORIAL_FILE, "r") as archivo:
+            historial = archivo.read().strip()
+
+        if historial == "":
+            print("El Historial esta Vacio")
+        else:
+            print("------ HISTORIAL ------")
+            print(historial)
+            print("-----------------------")
+    
+    except FileNotFoundError:
+        print("No existe historial")
+
+
+def limpiar_historial():
+    with open(HISTORIAL_FILE, "w") as archivo:
+        pass
+
+
+def confirmacion(mensaje, validas, afirmativas):
+    respuestas_validas = validas
+    respuestas_afirmativas = afirmativas
+    respuesta = pedir_datos(mensaje)
+    respuesta_limpia = respuesta.strip().lower()
+
+    while respuesta_limpia not in respuestas_validas:
+        print("Por favor introduce una respuesta correcta (Y/N)\n")
+        respuesta_limpia = pedir_datos(mensaje).strip().lower()
+     
+    return respuesta_limpia in respuestas_afirmativas
 
 def leer_password():
     try:
@@ -136,7 +173,9 @@ def mostrar_menu():
     print("2. Mostrar Usuario Actual")
     print("3. Cambiar contraseña")
     print("4. Resetear Password")
-    print("5. Salir\n")
+    print("5. Mostrar Historial")
+    print("6. Borrar Historial")
+    print("7. Salir\n")
 
 
 def cambiar_password():
@@ -202,11 +241,34 @@ def procesar_eleccion(eleccion, usuario):
         return True
 
     elif eleccion == 4:
-        reset_password()
-        print("El password se ha reseteado\n")
+        if confirmacion("Seguro que quieres resetear el password? (Y/N): ", ["y", "n", "yes", "no"], ["y", "yes"]):
+            reset_password()
+            print("El password se ha reseteado\n")
+
+        else:
+            print("Operacion Cancelada")
+
+        print("volviendo al menu...\n")  
+        return True
+    
+    elif eleccion == 5:
+        print("\nMostrando Historial\n")
+        ver_historial()
+        print("volviendo al menu...\n")
         return True
 
-    elif eleccion == 5:
+    elif eleccion == 6:
+        if confirmacion("¿Seguro que quieres borrar el historial? (Y/N): ", ["y", "n", "yes", "no"], ["y", "yes"]):
+            limpiar_historial()
+            print("Historial borrado correctamente\n")
+        
+        else:
+            print("Operacion Cancelada\n")
+
+        print("Volviendo al menu...\n")       
+        return True
+
+    elif eleccion == 7:
         print("Saliendo del programa")
         guardar_historial("Usuario salió del programa")
         return False

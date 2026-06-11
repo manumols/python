@@ -1,5 +1,14 @@
-prueba
-Login correcto
-Login correcto
-Password reseteada
-Usuario salió del programa
+2026-06-11 11:51 - Login correcto
+2026-06-11 11:51 - Password cambiada correctamente
+2026-06-11 11:51 - Password reseteada
+2026-06-11 12:00 - Login correcto
+2026-06-11 12:01 - Login correcto
+2026-06-11 12:03 - Login correcto
+2026-06-11 12:04 - Login correcto
+2026-06-11 12:06 - Intento fallido: usuario y contraseña incorrectos
+2026-06-11 12:06 - Login correcto
+2026-06-11 12:06 - Password reseteada
+2026-06-11 12:25 - Login correcto
+2026-06-11 12:26 - Login correcto
+2026-06-11 12:28 - Login correcto
+2026-06-11 12:28 - Password reseteada
